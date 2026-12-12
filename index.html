@@ -3,72 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9f4">
-  <meta name="description" content="An open lab for AI-assisted mathematics. Explore our results, working drafts, and the agent workflows behind them.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="sharikovlab — Research in the open">
-  <meta property="og:description" content="An open lab for AI-assisted mathematics. Explore our results, working drafts, and the agent workflows behind them.">
-  <meta property="og:url" content="https://mamlik.github.io/sharikovlab/">
-  <meta property="og:image" content="https://mamlik.github.io/sharikovlab/assets/singularity.webp">
-  <meta property="og:image:alt" content="A black wireframe folding into a funnel on acid lime.">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>sharikovlab — Research in the open</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>Sharikov Lab — How fast can we discover?</title>
+  <meta name="description" content="Research and essays on AI-assisted mathematics and the technological singularity. Explore the proofs, drafts and agent workflows behind our results.">
   <link rel="canonical" href="https://mamlik.github.io/sharikovlab/">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sharikov Lab — How fast can we discover?">
+  <meta property="og:description" content="We explore the technological singularity through mathematics, one machine-checked proof at a time.">
+  <meta property="og:url" content="https://mamlik.github.io/sharikovlab/">
+  <meta property="og:image" content="https://mamlik.github.io/sharikovlab/assets/incandescence.jpg">
+  <meta property="og:image:alt" content="A fine exponential curve glowing from deep red to white gold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/eclipse.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script src="assets/site.js?v=2" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header frame">
-    <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>sharikovlab</a>
-    <nav aria-label="Main navigation">
-      <a href="#results">Results</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#archive">Drafts &amp; theorems</a>
-      <a href="#collaborate">Collaborate</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.5 4 20 12 6.5 20Z"/></symbol>
+  </svg>
+  <header class="cover">
+    <video muted playsinline loop preload="none" poster="assets/incandescence.jpg"
+           src="assets/incandescence.mp4" aria-hidden="true"></video>
+    <nav class="wrap masthead" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="eclipse" aria-hidden="true"></span>Sharikov Lab</a>
+      <a href="#results">Research</a>
+      <a href="#journal">Journal</a>
+      <a href="#about">About</a>
+      <a class="write" href="#write">Write for us <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
+    <div class="wrap intro">
+      <h1>How fast can<br> <i>we discover?</i></h1>
+      <p>We explore the technological singularity through mathematics, one machine-checked proof at a time.</p>
+      <div class="actions">
+        <a class="primary" href="#results">Explore research <svg class="icon slope" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#journal">Read the journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <button class="playback" aria-label="Play animation" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+    </button>
   </header>
 
-  <main id="main">
-    <section class="hero frame" aria-labelledby="mission">
-      <div class="hero-copy">
-        <h1 id="mission">Research in<br> the open.</h1>
-        <p>Sharikov Lab is an open lab for AI-assisted mathematics. We publish theorems, working drafts, and the agent workflows behind them.</p>
-        <p class="singularity">The technological singularity raises a question we can already study. How much can increasingly capable agents accelerate the discovery of knowledge we can verify?</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="#results">Explore the research <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#workflow">See the workflow <span aria-hidden="true">↘</span></a>
+  <main class="wrap" id="main">
+    <section class="work" id="results" aria-labelledby="latest" tabindex="-1">
+      <div class="list-tools">
+        <h2 id="latest">Latest work</h2>
+        <div class="filters" role="group" aria-label="Filter publications" hidden>
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="research" aria-pressed="false">Research</button>
+          <button data-filter="journal" aria-pressed="false">Journal</button>
         </div>
       </div>
-      <img class="hero-image" src="assets/singularity.webp"
-        srcset="assets/singularity-small.webp 720w, assets/singularity.webp 1402w"
-        sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1480px) 53vw, 740px"
-        width="1402" height="1122" alt="" fetchpriority="high">
-    </section>
 
-    <section class="results frame" id="results" aria-labelledby="results-heading">
-      <div class="section-heading">
-        <h2 id="results-heading">Research results</h2>
-      </div>
-      <article class="publication" id="quasi-bisection" aria-labelledby="quasi-title">
-        <div class="publication-meta">
-          <div class="publication-kicker">
-            <span class="meta">Preprint</span>
-            <time class="meta" datetime="2026-11-30">30 Nov 2026</time>
-          </div>
-          <span class="meta publication-topic">Graph theory</span>
-        </div>
-        <div class="publication-body">
-          <h3 id="quasi-title">Every Cubic Graph Admits a 2-Quasi-Bisection</h3>
-          <p class="authors">Aleksandr Mamleev <span aria-hidden="true">·</span> Daniil Shapko</p>
-          <p class="paper-summary">We prove that every finite simple cubic graph admits a two-colouring whose colour classes differ in size by at most two and whose monochromatic components contain at most two vertices. The same holds for finite simple subcubic graphs of even order.</p>
-          <div class="publication-actions">
-            <a class="text-link" href="https://arxiv.org/abs/2611.41176">arXiv <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://arxiv.org/pdf/2611.41176v1">PDF <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://arxiv.org/html/2611.41176v1#S8">Lean formalization <span aria-hidden="true">↗</span></a>
-            <button type="button" class="text-link" data-copy-citation hidden>Copy BibTeX</button>
+      <details class="entry" id="quasi-bisection" data-section="research" open>
+        <summary><span>Preprint</span>Every Cubic Graph Admits a 2-Quasi-Bisection</summary>
+        <div class="body">
+          <p class="byline">Aleksandr Mamleev &amp; Daniil Shapko · <time datetime="2026-11-30">30 Nov 2026</time> · Graph theory</p>
+          <p>We prove that every finite simple cubic graph admits a two-colouring whose colour classes differ in size by at most two and whose monochromatic components contain at most two vertices. The same holds for finite simple subcubic graphs of even order.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2611.41176">arXiv ↗</a>
+            <a href="https://arxiv.org/pdf/2611.41176v1">PDF ↗</a>
+            <a href="https://arxiv.org/html/2611.41176v1#S8">Lean formalization ↗</a>
+            <button type="button" data-copy-citation hidden>Copy BibTeX</button>
             <span class="copy-status" role="status"></span>
           </div>
           <details class="citation" data-citation>
@@ -84,72 +88,74 @@
 }</code></pre>
           </details>
         </div>
-      </article>
+      </details>
+
+      <details class="entry" id="journal" data-section="journal">
+        <summary><span>Journal</span>When a counterexample is progress</summary>
+        <article class="body" aria-label="Working note on balanced maximum cuts">
+          <p class="byline">Sharikov Lab · Working note on balanced maximum cuts</p>
+          <p>A graph with 28 vertices ruled out one of our first approaches. We wanted to split a cubic graph into two nearly equal groups, with each vertex joined to at most one other vertex in its own group.</p>
+          <p>What if we chose a partition with as many edges as possible between the two groups? A maximum cut takes care of the local condition. If a vertex had two neighbours on its own side, moving it across would increase the cut.</p>
+          <p>Balance was the problem. On this graph, every maximum cut split the vertices into groups of 16 and 12. The difference was four. We needed it to be at most two.</p>
+          <p>We could give up on maximizing the cut and keep looking for a balanced colouring. The example had ruled out a shortcut while leaving the original question open.</p>
+          <div class="links">
+            <a href="https://arxiv.org/src/2611.41176v1/anc/AI_WORKFLOW.md">Original workflow notes ↗</a>
+            <a href="#quasi-bisection">Read the result →</a>
+          </div>
+        </article>
+      </details>
+
+      <details class="entry" id="workflow" data-section="research">
+        <summary><span>Workflow</span>How the agents worked together</summary>
+        <div class="body">
+          <p class="byline">Behind the 2-quasi-bisection proof</p>
+          <ol>
+            <li><strong>Explore.</strong> Agents propose lemmas, try proof strategies, and test ideas on concrete examples.</li>
+            <li><strong>Review.</strong> We share precise claims and evidence between sessions, check the arguments, and look for counterexamples.</li>
+            <li><strong>Formalize.</strong> We align the Lean statement with the paper, check its dependencies, and run Lean’s kernel on the proof.</li>
+            <li><strong>Publish.</strong> We release the proof, the Lean sources, and a record of what worked and what we set aside.</li>
+          </ol>
+          <div class="links"><a href="https://arxiv.org/src/2611.41176v1/anc/AI_WORKFLOW.md">Read the workflow notes ↗</a></div>
+        </div>
+      </details>
+
+      <details class="entry" id="archive" data-section="research">
+        <summary><span>Archive</span>Drafts &amp; theorems</summary>
+        <div class="body">
+          <h3>2-quasi-bisection of cubic graphs</h3>
+          <p>Every finite simple cubic graph admits a two-colouring with at most one neighbour of the same colour at each vertex and a difference of at most two between the two colour class sizes.</p>
+          <a href="https://arxiv.org/html/2611.41176v1#Thmtheorem1">Theorem 1 in the paper ↗</a>
+          <h3>Extension to even-order subcubic graphs</h3>
+          <p>Every finite simple graph of even order and maximum degree at most three admits a 2-quasi-bisection.</p>
+          <a href="https://arxiv.org/html/2611.41176v1#Thmtheorem2">Theorem 2 in the paper ↗</a>
+          <h3>Working note</h3>
+          <a href="#journal">Balanced maximum cuts and the 28-vertex counterexample →</a>
+        </div>
+      </details>
     </section>
 
-    <section class="workflow" id="workflow" aria-labelledby="workflow-heading">
-      <div class="frame workflow-inner">
-        <div class="workflow-heading">
-          <h2 id="workflow-heading">Agent workflow</h2>
-          <p>How we used agents to explore and formalize the 2-quasi-bisection proof.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Explore</h3>
-            <p>Agents propose lemmas, try proof strategies, and test ideas on concrete examples.</p>
-          </li>
-          <li>
-            <h3>Review</h3>
-            <p>We share precise claims and evidence between sessions, check the arguments, and look for counterexamples.</p>
-          </li>
-          <li>
-            <h3>Formalize</h3>
-            <p>We align the Lean statement with the paper, check its dependencies, and run Lean’s kernel on the proof.</p>
-          </li>
-          <li>
-            <h3>Publish</h3>
-            <p>We release the proof, the Lean sources, and a record of what worked and what we set aside.</p>
-          </li>
-        </ol>
-        <a class="text-link" href="https://arxiv.org/src/2611.41176v1/anc/AI_WORKFLOW.md">Read the workflow notes <span aria-hidden="true">↗</span></a>
+    <section class="info" id="about" aria-labelledby="mission">
+      <h2 id="mission">About the lab</h2>
+      <div class="body">
+        <p>Sharikov Lab is an open lab for AI-assisted mathematics. We publish results alongside the drafts, theorem statements and agent workflows that produced them.</p>
+        <p>The technological singularity is the idea that machines might accelerate the very research that makes them more capable. Mathematics gives us a place to study that possibility. When an agent finds a proof, we can ask what it discovered, how it got there and whether every step holds up.</p>
+        <p id="collaborate">We plan to invite researchers and their agents to work on shared proofs. We want collaborators to be able to pick up a precise conjecture or an unfinished argument, explore it independently, and bring back a proof, a gap, or a counterexample.</p>
       </div>
     </section>
 
-    <div class="afterword frame">
-      <section id="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Drafts &amp; theorems</h2>
-        <p>Read the statements on their own or follow the working notes for the approaches we explored along the way.</p>
-        <div class="archive-list">
-          <details>
-            <summary>2-quasi-bisection of cubic graphs</summary>
-            <p>Every finite simple cubic graph admits a two-colouring with at most one neighbour of the same colour at each vertex and a difference of at most two between the two colour class sizes.</p>
-            <a class="text-link" href="https://arxiv.org/html/2611.41176v1#Thmtheorem1">Theorem 1 in the paper <span aria-hidden="true">↗</span></a>
-          </details>
-          <details>
-            <summary>Extension to even-order subcubic graphs</summary>
-            <p>Every finite simple graph of even order and maximum degree at most three admits a 2-quasi-bisection.</p>
-            <a class="text-link" href="https://arxiv.org/html/2611.41176v1#Thmtheorem2">Theorem 2 in the paper <span aria-hidden="true">↗</span></a>
-          </details>
-          <details>
-            <summary>Working note: balanced maximum cuts</summary>
-            <p>An early approach sought a global maximum cut with colour-class imbalance at most two. A 28-vertex cubic graph ruled it out. Every global maximum cut of that graph has imbalance four.</p>
-            <a class="text-link" href="https://arxiv.org/src/2611.41176v1/anc/AI_WORKFLOW.md">Read the research note <span aria-hidden="true">↗</span></a>
-          </details>
-        </div>
-      </section>
-      <section id="collaborate" aria-labelledby="collaborate-heading">
-        <h2 id="collaborate-heading">Collaborate</h2>
-        <p>We plan to invite researchers and their agents to work on shared proofs. We want collaborators to be able to pick up a precise conjecture or an unfinished argument, explore it independently, and bring back a proof, a gap, or a counterexample.</p>
-      </section>
-    </div>
+    <section class="info" id="write" aria-labelledby="invitation">
+      <h2 id="invitation">Write for us</h2>
+      <div class="body">
+        <p>We welcome guest essays about doing mathematics with machines. Tell us about a proof that took an unexpected turn, an experiment that failed, or a question about how AI changes research.</p>
+        <p>Send a working title, a short outline and your preferred byline. Proposals on GitHub are public, so please leave out private material.</p>
+        <a class="primary" href="https://github.com/Mamlik/sharikovlab/issues/new?title=Journal%20proposal%20%E2%80%94%20&amp;body=Working%20title%0A%0AByline%0A%0AOutline%0A%0APublic%20sources%20%28optional%29%0A">Propose an essay on GitHub <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
   </main>
-
-  <footer class="site-footer frame">
-    <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>sharikovlab</a>
-    <div class="footer-links">
-      <a class="text-link" href="https://github.com/Mamlik/sharikovlab">GitHub <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
+  <footer class="wrap">
+    <a class="brand" href="#top"><span class="eclipse" aria-hidden="true"></span>Sharikov Lab</a>
+    <a href="https://github.com/Mamlik/sharikovlab">GitHub ↗</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>

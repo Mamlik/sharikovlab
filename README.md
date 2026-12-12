@@ -1,13 +1,13 @@
-# sharikovlab
-
-The public site for Sharikov Lab, an open lab for AI-assisted mathematics.
+# Sharikov Lab
 
 [Visit the site](https://mamlik.github.io/sharikovlab/) · [First preprint](https://arxiv.org/abs/2611.41176)
 
-## Edit the site
+GitHub Pages serves the root of `main`. Run `python3 -m http.server 8000` here to preview the site at [localhost:8000](http://localhost:8000).
 
-The site uses static HTML, CSS, and a small script for the BibTeX copy button. Add publications, workflow notes, and theorem statements in `index.html`. Use a new article or archive entry for each item and link to its public source.
+## Publish a research result or journal entry
 
-To preview from the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). GitHub Pages serves the root of `main`.
+Add a `details.entry` in the Latest work section of `index.html`. Use a unique ID and set `data-section` to `research` or `journal`. Include the title, author credit, text and sources. Keep existing IDs stable for links. Guest authors can propose an essay through a public GitHub issue. Publication requires an editorial change to the HTML.
 
-Geist is distributed under the [SIL Open Font License](assets/fonts/OFL.txt).
+The preprint, workflow, archive, journal and invitation are accessible without JavaScript. The script adds filters, citation copying and an eight-second animation. The static poster is used for reduced motion.
+
+[Geist](assets/fonts/OFL.txt) and [Newsreader](assets/fonts/newsreader-OFL.txt) are distributed under the SIL Open Font License.
