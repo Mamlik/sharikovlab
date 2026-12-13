@@ -19,8 +19,10 @@
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <script src="assets/site.js?v=2" defer></script>
+  <link rel="preload" href="assets/curve.webp" as="image">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
+  <script src="assets/curve.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,10 +30,11 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.5 4 20 12 6.5 20Z"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
   </svg>
   <header class="cover">
-    <video muted playsinline loop preload="none" poster="assets/incandescence.jpg"
-           src="assets/incandescence.mp4" aria-hidden="true"></video>
+    <canvas class="curve" width="1585" height="992" aria-hidden="true"></canvas>
+    <noscript><img class="curve" src="assets/curve.webp" alt=""></noscript>
     <nav class="wrap masthead" aria-label="Main navigation">
       <a class="brand" href="#top"><span class="eclipse" aria-hidden="true"></span>Sharikov Lab</a>
       <a href="#results">Research</a>
@@ -47,7 +50,7 @@
         <a href="#journal">Read the journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
-    <button class="playback" aria-label="Play animation" hidden>
+    <button type="button" class="playback" aria-label="Pause animation" hidden>
       <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
     </button>
   </header>

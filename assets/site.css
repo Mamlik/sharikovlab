@@ -61,7 +61,7 @@ a:hover, .links button:hover { text-decoration: underline; text-underline-offset
 
 /* Keep the curve behind the typography, with its brightest edge below the navigation. */
 .cover { position: relative; isolation: isolate; overflow: hidden; min-height: min(52.9vw,910px) }
-.cover video {
+.cover .curve {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -181,7 +181,7 @@ footer { gap: 2em; font-size: clamp(15px,1.21vw,21px); border-top: 1px solid var
 footer .brand { font-size: 1.3em }
 @media (min-width: 1740px) {
   .cover { max-width: 1960px; margin: auto }
-  .cover video { mask-image: linear-gradient(transparent, #0002 9%, black 24%), linear-gradient(to right,transparent,black 7%,black 93%,transparent); mask-composite: intersect }
+  .cover .curve { mask-image: linear-gradient(transparent, #0002 9%, black 24%), linear-gradient(to right,transparent,black 7%,black 93%,transparent); mask-composite: intersect }
 }
 @media (max-width: 1020px) {
   .actions { gap: 1.8vw; font-size: 14px }
@@ -197,7 +197,7 @@ footer .brand { font-size: 1.3em }
   .masthead .write { grid-area: 1/1/2/4; justify-self: end; min-height: 34px; padding: .35em .73em; font-size: 14px }
   .masthead a[href="#about"] { justify-self: end }
   .cover { --graph: min(56vw,310px) }
-  .cover video { inset: auto 0 0; height: var(--graph); mask-image: linear-gradient(transparent,black 24%) }
+  .cover .curve { inset: auto 0 0; height: var(--graph); mask-image: linear-gradient(transparent,black 24%) }
   .intro { padding-top: clamp(35px,8vw,60px); padding-bottom: calc(var(--graph) + 10px) }
   h1 { font-size: min(15.65vw,92px); line-height: .96 }
   .intro p { max-width: 100%; width: 27em; font-size: clamp(16px,4.4vw,20px); line-height: 1.4; margin-top: 16px }

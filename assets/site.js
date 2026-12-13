@@ -49,42 +49,6 @@ window.addEventListener('hashchange', () => {
 });
 if (location.hash) showWork(location.hash);
 
-const video = document.querySelector('video');
-const toggle = document.querySelector('.playback');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let enabled = !motion.matches;
-let visible = false;
-
-function syncAnimation() {
-  const play = enabled && visible && !document.hidden;
-  if (play) {
-    video.play().catch(error => {
-      if (error.name === 'AbortError') return;
-      enabled = false;
-      syncAnimation();
-    });
-  } else {
-    video.pause();
-  }
-  toggle.setAttribute('aria-label', enabled ? 'Pause animation' : 'Play animation');
-  toggle.querySelector('use').setAttribute('href', enabled ? '#pause' : '#play');
-}
-
-toggle.hidden = false;
-toggle.addEventListener('click', () => {
-  enabled = !enabled;
-  syncAnimation();
-});
-motion.addEventListener('change', () => {
-  enabled = !motion.matches;
-  syncAnimation();
-});
-document.addEventListener('visibilitychange', syncAnimation);
-new IntersectionObserver(([entry]) => {
-  visible = entry.intersectionRatio >= 0.15;
-  syncAnimation();
-}, {threshold: 0.15}).observe(video);
-
 const copyButton = document.querySelector('[data-copy-citation]');
 const citation = document.querySelector('[data-citation]');
 const citationText = citation.querySelector('code');
