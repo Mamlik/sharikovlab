@@ -3,7 +3,9 @@
   const ctx = canvas.getContext('2d');
   const toggle = document.querySelector('.playback');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const plate = new Image();
+  const cover = canvas.closest('.cover');
+  const source = new Image();
+  const plate = document.createElement('canvas');
   const {width, height} = canvas;
 
   // Sample the luminous centreline at 50 px intervals along x + (865 - y).
@@ -20,9 +22,28 @@
     return {x: distance + y - heights[0], y};
   }
 
-  const drawTime = 4200;
-  const duration = drawTime + 900;
+  const drawTime = 1400;
+  const duration = drawTime + 720;
   const axis = 900;
+
+  // Brighten the finished texture progressively along X, including the
+  // part that replaces the moving trail. Keep the axis at its original level.
+  function preparePlate() {
+    plate.width = width;
+    plate.height = height;
+    const paint = plate.getContext('2d');
+    const gain = paint.createLinearGradient(0, 0, width, 0);
+    gain.addColorStop(0, 'transparent');
+    gain.addColorStop(.4, 'rgba(0,0,0,.08)');
+    gain.addColorStop(.7, 'rgba(0,0,0,.36)');
+    gain.addColorStop(.9, 'rgba(0,0,0,.8)');
+    paint.drawImage(source, 0, 0);
+    paint.globalCompositeOperation = 'destination-in';
+    paint.fillStyle = gain;
+    paint.fillRect(0, 0, width, axis);
+    paint.globalCompositeOperation = 'screen';
+    paint.drawImage(source, 0, 0);
+  }
 
   // Paint a soft, round-ended trail. Each stroke follows the same path,
   // with the narrowest strokes forming the white-hot centre.
@@ -40,29 +61,29 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.globalCompositeOperation = 'lighter';
-    const warm = ctx.createLinearGradient(0, heights[0], 1155, heights[0] - 1155);
+    const warm = ctx.createLinearGradient(0, 0, width, 0);
     warm.addColorStop(0, '#4d0500');
-    warm.addColorStop(.38, '#a81200');
-    warm.addColorStop(.55, '#ff4300');
-    warm.addColorStop(.74, '#ff8607');
-    warm.addColorStop(1, '#ffb536');
+    warm.addColorStop(.38, '#c62802');
+    warm.addColorStop(.58, '#ff5b04');
+    warm.addColorStop(.75, '#ffac2a');
+    warm.addColorStop(.88, '#fffbd8');
     ctx.strokeStyle = warm;
     for (let i = 0; i < 30; i++) {
       const t = i / 30;
       ctx.lineWidth = 3 + (32 + 410 * heat ** 3) * t ** 2;
-      ctx.globalAlpha = (.034 + .04 * heat) * (1 - t) ** 1.4;
+      ctx.globalAlpha = (.034 + .065 * heat) * (1 - t) ** 1.4;
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
     ctx.lineWidth = 1.2 + 1.6 * heat;
     ctx.stroke();
 
-    const radius = 30 + 140 * heat ** 2;
+    const radius = 30 + 245 * heat ** 3;
     const light = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, radius);
     light.addColorStop(0, '#fffde1');
     light.addColorStop(2 / radius, '#fff1aa');
     light.addColorStop(6 / radius, 'rgba(255,148,45,.84)');
-    light.addColorStop(.26, 'rgba(255,106,12,.28)');
+    light.addColorStop(.26, 'rgba(255,130,24,.38)');
     light.addColorStop(.55, 'rgba(255,62,0,.08)');
     light.addColorStop(1, 'rgba(255,35,0,0)');
     ctx.fillStyle = light;
@@ -70,7 +91,13 @@
   }
 
   function render(time) {
-    if (time >= duration) {
+    // The tip reaches the visible peak just before it leaves the canvas.
+    // Use the animation clock for the light too, so pausing freezes both.
+    const rise = Math.max(0, (time - (drawTime - 160)) / 160);
+    const decay = Math.max(0, (duration - time) / (duration - drawTime));
+    const intensity = Math.min(rise, decay, 1);
+    cover.style.setProperty('--flash', intensity ** 2 * (3 - 2 * intensity));
+    if (time >= drawTime + 260) {
       ctx.drawImage(plate, 0, 0);
       return;
     }
@@ -81,7 +108,7 @@
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, width, height);
     ctx.save();
-    if (time > 0) drawTrail(distance, head, Math.min(1, distance / 2310));
+    if (time > 0) drawTrail(distance, head, Math.min(1, head.x / 1440));
 
     // Blend in the original texture only behind the tip. Use the same
     // coordinates for every frame, including the final still and the axis.
@@ -149,18 +176,19 @@
     sync();
   }, {threshold: .15}).observe(canvas);
 
-  plate.onload = () => {
+  source.onload = () => {
+    preparePlate();
     ready = true;
     render(elapsed);
     toggle.hidden = false;
     sync();
   };
-  plate.onerror = () => {
+  source.onerror = () => {
     const fallback = new Image();
     fallback.className = 'curve';
     fallback.alt = '';
     fallback.src = 'assets/incandescence.jpg';
     canvas.replaceWith(fallback);
   };
-  plate.src = 'assets/curve.webp';
+  source.src = 'assets/curve.webp';
 })();

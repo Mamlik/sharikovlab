@@ -71,6 +71,24 @@ a:hover, .links button:hover { text-decoration: underline; text-underline-offset
   pointer-events: none;
   mask-image: linear-gradient(transparent, #0002 9%, black 25%);
 }
+/* Light radiates from the last visible bend, below the navigation. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --peak: 86.7% 24%;
+  opacity: var(--flash, 0);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(#0005, #0006 9%, black 22%, black 82%, transparent);
+  background:
+    radial-gradient(circle 7vw at var(--peak), white 12%, #ffffebd9 42%, transparent),
+    radial-gradient(ellipse 42vw .22vw at var(--peak), #fffce9, #ffdb9077 33%, transparent),
+    radial-gradient(ellipse 52vw 2.8vw at var(--peak), #fff7cc, #ffa64055 32%, transparent),
+    radial-gradient(circle 48vw at var(--peak), #fff 1%, #fffee9 7%, #ffcf70eb 17%, #ff8a2eb0 36%, #ff59134a 65%, transparent),
+    radial-gradient(ellipse farthest-corner at var(--peak), #ff9a46a6, #ff691747 60%, #ff57131c);
+}
 .masthead, .brand, .actions, .primary, .write, .playback, .filters, .list-tools, .links, footer {
   display: flex;
   align-items: center;
@@ -197,6 +215,10 @@ footer .brand { font-size: 1.3em }
   .masthead .write { grid-area: 1/1/2/4; justify-self: end; min-height: 34px; padding: .35em .73em; font-size: 14px }
   .masthead a[href="#about"] { justify-self: end }
   .cover { --graph: min(56vw,310px) }
+  .cover::after {
+    --peak: 86.7% calc(100% - var(--graph)*.76);
+    mask-image: linear-gradient(#0009 calc(100% - var(--graph)), black calc(100% - var(--graph)*.8), black 90%, transparent);
+  }
   .cover .curve { inset: auto 0 0; height: var(--graph); mask-image: linear-gradient(transparent,black 24%) }
   .intro { padding-top: clamp(35px,8vw,60px); padding-bottom: calc(var(--graph) + 10px) }
   h1 { font-size: min(15.65vw,92px); line-height: .96 }
