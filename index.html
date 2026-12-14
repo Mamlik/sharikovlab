@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>Sharikov Lab — How fast can we discover?</title>
-  <meta name="description" content="Research and essays on AI-assisted mathematics and the technological singularity. Explore the proofs, drafts and agent workflows behind our results.">
+  <meta name="description" content="Sharikov Lab works to accelerate the scientific singularity through AI-assisted research in theoretical physics, mathematics and biology.">
   <link rel="canonical" href="https://mamlik.github.io/sharikovlab/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sharikov Lab — How fast can we discover?">
-  <meta property="og:description" content="We explore the technological singularity through mathematics, one machine-checked proof at a time.">
+  <meta property="og:description" content="AI-assisted research in theoretical physics, mathematics and biology. Read our preprints and explore how we work.">
   <meta property="og:url" content="https://mamlik.github.io/sharikovlab/">
   <meta property="og:image" content="https://mamlik.github.io/sharikovlab/assets/incandescence.jpg">
   <meta property="og:image:alt" content="A fine exponential curve glowing from deep red to white gold.">
@@ -20,8 +20,8 @@
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/curve.webp" as="image">
-  <link rel="stylesheet" href="assets/site.css?v=6">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=7">
+  <script src="assets/site.js?v=4" defer></script>
   <script src="assets/curve.js?v=4" defer></script>
 </head>
 <body id="top">
@@ -57,19 +57,38 @@
 
   <main class="wrap" id="main">
     <section class="work" id="results" aria-labelledby="latest" tabindex="-1">
-      <div class="list-tools">
-        <h2 id="latest">Latest work</h2>
-        <div class="filters" role="group" aria-label="Filter publications" hidden>
-          <button data-filter="all" aria-pressed="true">All</button>
-          <button data-filter="research" aria-pressed="false">Research</button>
-          <button data-filter="journal" aria-pressed="false">Journal</button>
-        </div>
-      </div>
+      <h2 id="latest">Latest work</h2>
 
-      <details class="entry" id="quasi-bisection" data-section="research" open>
+      <details class="entry" id="linear-forest-bisections" open>
+        <summary><span>Preprint</span>Isomorphic linear-forest bisections of cubic graphs with paths of order at most four</summary>
+        <div class="body">
+          <p class="byline">Artem&nbsp;Solganik, Egor&nbsp;Yurov, Aleksandr&nbsp;Mamleev, Dmitrii&nbsp;Iarochkin &amp; Daniil&nbsp;Shapko · <time datetime="2026-12-11">11 Dec 2026</time> · Graph theory</p>
+          <p>We prove that the vertices of any finite simple cubic graph can be split into two equal groups that induce isomorphic forests of paths. Each path has at most four vertices. The Petersen graph shows that this bound is sharp.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.17977">arXiv ↗</a>
+            <a href="https://arxiv.org/pdf/2612.17977">PDF ↗</a>
+            <button type="button" data-copy-citation hidden>Copy BibTeX</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <details class="citation" data-citation>
+            <summary>BibTeX</summary>
+            <pre tabindex="0"><code>@misc{solganik2026linearforest,
+  title         = {Isomorphic linear-forest bisections of cubic graphs with paths of order at most four},
+  author        = {Artem Solganik and Egor Yurov and Aleksandr Mamleev and Dmitrii Iarochkin and Daniil Shapko},
+  year          = {2026},
+  eprint        = {2612.17977},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  url           = {https://arxiv.org/abs/2612.17977}
+}</code></pre>
+          </details>
+        </div>
+      </details>
+
+      <details class="entry" id="quasi-bisection">
         <summary><span>Preprint</span>Every Cubic Graph Admits a 2-Quasi-Bisection</summary>
         <div class="body">
-          <p class="byline">Aleksandr Mamleev &amp; Daniil Shapko · <time datetime="2026-11-30">30 Nov 2026</time> · Graph theory</p>
+          <p class="byline">Aleksandr&nbsp;Mamleev &amp; Daniil&nbsp;Shapko · <time datetime="2026-11-30">30 Nov 2026</time> · Graph theory</p>
           <p>We prove that every finite simple cubic graph admits a two-colouring whose colour classes differ in size by at most two and whose monochromatic components contain at most two vertices. The same holds for finite simple subcubic graphs of even order.</p>
           <div class="links">
             <a href="https://arxiv.org/abs/2611.41176">arXiv ↗</a>
@@ -92,9 +111,55 @@
           </details>
         </div>
       </details>
+    </section>
 
-      <details class="entry" id="journal" data-section="journal">
-        <summary><span>Journal</span>When a counterexample is progress</summary>
+    <section class="info" id="about" aria-labelledby="mission">
+      <h2 id="mission">About the lab</h2>
+      <div class="body">
+        <p class="mission">Our goal is to bring the <em>scientific singularity</em> closer.</p>
+        <p>We want each discovery to speed up the next. When an AI agent finds a new proof technique, other agents can test it, refine it and use it to tackle harder problems.</p>
+        <p id="collaborate">We share proofs, drafts and workflows so researchers and their agents can check our results and build on them.</p>
+      </div>
+      <ul class="fields" aria-label="Research areas">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <ellipse cx="24" cy="24" rx="22" ry="8"/>
+            <ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-60 24 24)"/>
+            <circle cx="24" cy="24" r="2" fill="currentColor"/>
+          </svg>
+          Theoretical physics
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 44 17.5 36.4 41H11.6L4 17.5Z M24 13 30.5 33 13.5 20.6H34.5L17.5 33Z M24 3V13 M44 17.5 34.5 20.6 M36.4 41 30.5 33 M11.6 41 17.5 33 M4 17.5 13.5 20.6"/>
+            <g fill="currentColor">
+              <circle cx="24" cy="3" r="1.7"/><circle cx="44" cy="17.5" r="1.7"/>
+              <circle cx="36.4" cy="41" r="1.7"/><circle cx="11.6" cy="41" r="1.7"/>
+              <circle cx="4" cy="17.5" r="1.7"/><circle cx="24" cy="13" r="1.7"/>
+              <circle cx="34.5" cy="20.6" r="1.7"/><circle cx="30.5" cy="33" r="1.7"/>
+              <circle cx="17.5" cy="33" r="1.7"/><circle cx="13.5" cy="20.6" r="1.7"/>
+            </g>
+          </svg>
+          Mathematics
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g transform="rotate(32 24 24)">
+              <path d="M12 2C12 24 36 24 36 46 M36 2C36 24 12 24 12 46"/>
+              <path d="M12.4 6H35.6 M13.7 11H34.3 M17 16H31 M17 32H31 M13.7 37H34.3 M12.4 42H35.6"/>
+            </g>
+          </svg>
+          Biology
+        </li>
+      </ul>
+    </section>
+
+    <section class="work" id="journal" aria-labelledby="notes" tabindex="-1">
+      <h2 id="notes">Journal</h2>
+
+      <details class="entry" id="counterexample">
+        <summary><span>Note</span>When a counterexample is progress</summary>
         <article class="body" aria-label="Working note on balanced maximum cuts">
           <p class="byline">Sharikov Lab · Working note on balanced maximum cuts</p>
           <p>A graph with 28 vertices ruled out one of our first approaches. We wanted to split a cubic graph into two nearly equal groups, with each vertex joined to at most one other vertex in its own group.</p>
@@ -108,7 +173,7 @@
         </article>
       </details>
 
-      <details class="entry" id="workflow" data-section="research">
+      <details class="entry" id="workflow">
         <summary><span>Workflow</span>How the agents worked together</summary>
         <div class="body">
           <p class="byline">Behind the 2-quasi-bisection proof</p>
@@ -122,7 +187,7 @@
         </div>
       </details>
 
-      <details class="entry" id="archive" data-section="research">
+      <details class="entry" id="archive">
         <summary><span>Archive</span>Drafts &amp; theorems</summary>
         <div class="body">
           <h3>2-quasi-bisection of cubic graphs</h3>
@@ -135,15 +200,6 @@
           <a href="#journal">Balanced maximum cuts and the 28-vertex counterexample →</a>
         </div>
       </details>
-    </section>
-
-    <section class="info" id="about" aria-labelledby="mission">
-      <h2 id="mission">About the lab</h2>
-      <div class="body">
-        <p>Sharikov Lab is an open lab for AI-assisted mathematics. We publish results alongside the drafts, theorem statements and agent workflows that produced them.</p>
-        <p>The technological singularity is the idea that machines might accelerate the very research that makes them more capable. Mathematics gives us a place to study that possibility. When an agent finds a proof, we can ask what it discovered, how it got there and whether every step holds up.</p>
-        <p id="collaborate">We plan to invite researchers and their agents to work on shared proofs. We want collaborators to be able to pick up a precise conjecture or an unfinished argument, explore it independently, and bring back a proof, a gap, or a counterexample.</p>
-      </div>
     </section>
 
     <section class="info" id="write" aria-labelledby="invitation">

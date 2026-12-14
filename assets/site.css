@@ -89,7 +89,7 @@ a:hover, .links button:hover { text-decoration: underline; text-underline-offset
     radial-gradient(circle 48vw at var(--peak), #fff 1%, #fffee9 7%, #ffcf70eb 17%, #ff8a2eb0 36%, #ff59134a 65%, transparent),
     radial-gradient(ellipse farthest-corner at var(--peak), #ff9a46a6, #ff691747 60%, #ff57131c);
 }
-.masthead, .brand, .actions, .primary, .write, .playback, .filters, .list-tools, .links, footer {
+.masthead, .brand, .actions, .primary, .write, .playback, .links, footer {
   display: flex;
   align-items: center;
 }
@@ -158,12 +158,8 @@ h1 i { font-size: 1.041em; font-weight: 410; letter-spacing: -.021em }
 
 /* Research and journal */
 .work { --column: clamp(128px,12vw,200px); padding-bottom: 4.2vw }
-.list-tools { justify-content: space-between; gap: 12px; border-top: 1px solid #aca69c; padding: clamp(22px,2.22vw,40px) 0 1vw }
+.work h2 { border-top: 1px solid #aca69c; padding: clamp(22px,2.22vw,40px) 0 1vw }
 h2 { font: 440 clamp(36px,3.75vw,63px)/1.07 var(--editor); letter-spacing: -.026em }
-.filters { gap: clamp(17px,2.86vw,44px); font-size: clamp(16px,1.38vw,24px); color: var(--muted); letter-spacing: -.022em }
-.filters button { min-height: 40px }
-.filters button:hover, .filters [aria-pressed=true] { color: var(--ink) }
-.filters [aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px }
 .entry { border-bottom: 1px solid var(--line) }
 .entry > summary {
   display: grid;
@@ -191,10 +187,26 @@ h3 { font: 480 1.45em/1.12 var(--editor); margin-bottom: .35em }
 .copy-status { color: var(--muted); font-size: .9em }
 pre { max-width: 100%; overflow: auto; font-size: .86em }
 ol { padding-left: 1.4em }
-li { padding-left: .38em }
-li + li { margin-top: .75em }
-.info { display: grid; grid-template-columns: 39% 1fr; gap: 4%; padding-block: clamp(42px,5vw,85px); border-top: 1px solid var(--line) }
+ol li { padding-left: .38em }
+ol li + li { margin-top: .75em }
+.info { display: grid; grid-template-columns: 39% 1fr; column-gap: 4%; padding-block: clamp(42px,5vw,85px); border-top: 1px solid var(--line) }
 .info .primary { margin-top: 1.7em; line-height: 1.3 }
+.mission { font: 440 clamp(27px,2.4vw,40px)/1.14 var(--editor); letter-spacing: -.02em; text-wrap: balance }
+.mission em { color: var(--accent) }
+.fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(24px,3vw,48px) 0 0;
+  padding: clamp(24px,2.5vw,40px) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font: 440 clamp(22px,2.15vw,36px)/1.1 var(--editor);
+  letter-spacing: -.02em;
+}
+.fields li { display: flex; align-items: center; justify-content: center; gap: 1.4vw }
+.fields li + li { border-left: 1px solid var(--line) }
+.fields svg { width: clamp(38px,4vw,62px); flex: none; fill: none; stroke: var(--accent); color: var(--accent); stroke-width: 1.25; stroke-linejoin: round }
 footer { gap: 2em; font-size: clamp(15px,1.21vw,21px); border-top: 1px solid var(--line); padding-block: 35px }
 footer .brand { font-size: 1.3em }
 @media (min-width: 1740px) {
@@ -234,8 +246,11 @@ footer .brand { font-size: 1.3em }
   .actions .primary { padding-inline: 1.1em }
   .playback { width: 36px; box-shadow: 0 0 0 4px black }
   .work { padding-top: 18px; padding-bottom: 32px }
-  .list-tools { padding-top: 20px; flex-wrap: wrap }
-  .filters { font-size: 16px }
+  .work h2 { padding-top: 20px }
+  .fields { grid-template-columns: 1fr; margin-top: 8px; padding: 0; font-size: 26px }
+  .fields li { justify-content: flex-start; gap: 20px; padding-block: 18px }
+  .fields li + li { border-left: 0; border-top: 1px solid var(--line) }
+  .fields li:last-child { padding-bottom: 0 }
   .entry > summary { grid-template-columns: 1fr auto; gap: 8px; padding-block: 22px; font-size: clamp(27px,5.6vw,36px) }
   .entry > summary span { grid-column: 1 / -1; font-size: 15px }
   .entry > summary::after { align-self: start }
@@ -244,14 +259,12 @@ footer .brand { font-size: 1.3em }
   footer { flex-wrap: wrap; gap: 20px }
 }
 @media (max-width: 490px) {
-  .list-tools { flex-direction: column; align-items: start; gap: 2px }
   footer .brand { flex-basis: 100% }
 }
 @media (max-width: 319px) {
   .masthead .brand { font-size: 6vw; gap: .3em }
   .masthead .write { font-size: 12px; padding-inline: .5em }
   .masthead { font-size: 13px }
-  .filters { font-size: 14px; gap: 12px }
   .entry > summary { font-size: 24px }
   .info .primary { font-size: 14px }
 }
